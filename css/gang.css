@@ -1,0 +1,127 @@
+/* Gangsta Gang look: header, start page hero and the painted hideout. Loaded last; everything else restyles through css/tokens.css. */
+body.edu{font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+button,input,select,textarea,table{font-variant-numeric:lining-nums tabular-nums}
+.app-title,:where(.edu) h1,:where(.edu) h2{font-weight:900}
+:where(.edu) h3,:where(.edu) h4{font-weight:800}
+
+/* ─── Header ─── */
+.edu-header{background:var(--deep);border-bottom:0;color:var(--white)}
+.edu-header-inner{min-height:60px}
+.brand{font:900 25px/1 var(--font-display);letter-spacing:-.02em;white-space:nowrap;margin-right:14px;color:var(--white)}
+.edu-header .nav button{color:var(--white);font-weight:700}
+.edu-header .nav button:hover{background:var(--blue-soft)}
+.edu-header .nav button.on{background:var(--yellow);color:var(--ink);box-shadow:none}
+.edu-header :focus-visible{box-shadow:0 0 0 2px var(--deep),0 0 0 5px var(--white)}
+.sec-head::after{display:none}
+
+/* ─── Buttons: one primary action, white on green ─── */
+.btn{background:var(--go);border-color:var(--go);color:var(--white);font-weight:800}
+.btn:hover:not(:disabled){background:var(--deep);border-color:var(--deep)}
+.btn-ink:hover:not(:disabled){background:var(--deep);border-color:var(--deep)}
+
+/* ─── Start page hero ─── */
+.gang-hero{display:grid;grid-template-columns:minmax(320px,34%) 1fr;background:var(--yellow-soft);min-height:min(600px,calc(100vh - 160px));overflow:hidden}
+.gang-hero-t{padding:clamp(28px,4vw,64px) 24px clamp(28px,4vw,64px) var(--gutter);align-self:center}
+.gang-hero h1{margin:0 0 14px;font:900 clamp(46px,5.4vw,92px)/.96 var(--font-display);letter-spacing:-.03em}
+.gang-hero p{margin:0 0 20px;font-size:18px;line-height:1.5;max-width:34ch}
+.gang-hero .age{display:inline-block;margin:20px 0 0;padding:8px 14px;background:var(--surface);border-radius:var(--r-md);font-size:15px;font-weight:700}
+.gang-hero img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;clip-path:polygon(5% 0,100% 0,100% 100%,0 100%)}
+@media (max-width:900px){.gang-hero{grid-template-columns:1fr;min-height:0}.gang-hero img{order:-1;max-height:46vh;clip-path:none}.gang-hero-t{padding-right:var(--gutter)}}
+
+/* ─── The painted hideout ─── */
+.stage{position:absolute;inset:50px 0 0;overflow:clip;background:var(--stage);touch-action:pan-y;cursor:grab;user-select:none}
+.stage:active{cursor:grabbing}
+.stage.is-open{cursor:default}
+.stage-world{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.stage-layer{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.stage-layer>*{position:absolute}
+.stage img{display:block;height:auto;pointer-events:none;max-width:none}
+.stage-room{left:0;top:0;width:100%}
+.stage-shadow{height:6%;border-radius:50%;background:var(--deep);opacity:.2}
+.stage-near{position:absolute;top:0;width:max(52%,58vh)}
+.stage-near.is-l{left:0}.stage-near.is-r{right:0}
+.stage-spot{border:0;padding:0;background:none;border-radius:26px;cursor:pointer;pointer-events:auto}
+.stage.is-open .stage-spot{pointer-events:none}
+.stage-tag{position:absolute;left:var(--lx);top:var(--ly);transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;padding:5px 13px 5px 6px;border-radius:14px;background:var(--surface);color:var(--ink);font:800 15px/1.2 var(--font-display);transition:background-color .2s,opacity .2s}
+.stage-tag b{width:24px;height:24px;display:grid;place-items:center;border-radius:50%;background:var(--paper-3);font-size:13px}
+.stage-spot:hover .stage-tag,.stage-spot:focus-visible .stage-tag{background:var(--yellow)}
+.stage-spot[data-state=next] .stage-tag{background:var(--go);color:var(--white)}
+.stage-spot[data-state=next] .stage-tag b{background:var(--white);color:var(--ink)}
+.stage-spot[data-state=done] .stage-tag b{background:var(--yellow)}
+.stage-spot[data-state=locked]{cursor:not-allowed}
+.stage-spot[data-state=locked] .stage-tag{background:var(--paper-3)}
+.stage.is-open .stage-tag{opacity:0}
+.room-root::before{display:none}
+.room-root{background:var(--stage)}
+.room-root:not(.is-flat) .room-panel{top:50px;right:0;bottom:0;width:min(720px,52vw);border:0;border-radius:28px 0 0 22px;overflow:hidden}
+.room-root:not(.is-flat) .room-panel-head{border-radius:0;background:var(--yellow-soft)}
+.room-root:not(.is-flat) .room-panel.is-full{top:var(--hdr-vis,var(--hdr-h,0px));width:auto;border-radius:0}
+.room-root.is-wizard .room-onward{background:var(--go);color:var(--white)}
+.room-root.is-wizard .room-onward:hover:not(:disabled){background:var(--deep)}
+.room-hint{background:var(--deep)}
+.room-panel{container:panel / inline-size}
+@media (max-width:900px){
+  .stage{inset:46px 0 0}
+  .stage-near{width:38vh}
+  .stage-tag{font-size:13px;padding:4px 9px 4px 5px}
+  .room-root:not(.is-flat) .room-panel{top:auto;left:0;width:100%;max-width:none;height:70%;max-height:none;border-radius:26px 22px 0 0}
+}
+@media (prefers-reduced-motion:reduce){.stage-tag{transition:none}}
+
+/* ─── Text: black or white only, lining digits everywhere ─── */
+*{font-variant-numeric:lining-nums tabular-nums!important}
+:where(.edu) a:not([class]),.linkbtn{color:inherit!important;text-decoration:underline;text-underline-offset:3px}
+
+/* The helper robot moves out of the way of an open station panel. */
+body:has(.stage.is-open) .help-bot{right:auto;left:18px}
+
+/* ─── The gang's own site inside the frame: dark green, white text ─── */
+.rybex-frame{
+ --rf-bg:var(--deep);--rf-surface:var(--blue-soft);--rf-raised:var(--go);--rf-prototype:var(--deep);
+ --rf-ink:var(--white);--rf-muted:var(--white);--rf-faint:var(--white);--rf-line:rgba(255,255,255,.22);--rf-line-strong:rgba(255,255,255,.5);
+ --rf-accent:var(--yellow);--rf-accent-strong:var(--white);--rf-accent-ink:#000000;--rf-good:var(--white);--rf-error:var(--white);
+ border-radius:26px 20px 28px 22px;box-shadow:none;max-width:none
+}
+.rybex-frame .rf-page h2,.rybex-frame .rf-page h3,.rybex-frame .rf-logo strong{letter-spacing:-.02em}
+.rybex-frame .rf-page .rf-hero h2{letter-spacing:-.03em;line-height:.96;font-weight:900}
+.rybex-frame .rf-hero{align-items:center;padding-top:36px}
+.rybex-frame .rf-hero-pic{width:100%;aspect-ratio:auto}
+.rybex-frame .rf-hero-pic::before,.rybex-frame .rf-hero>div:first-child::before{display:none}
+.rybex-frame .rf-hero-pic img{width:100%;height:auto;object-fit:cover;border:0;border-radius:22px 28px 20px 26px;box-shadow:none;filter:none}
+.rybex-frame .rf-teaser{margin-top:0;border:1px solid var(--rf-line-strong);border-radius:18px}
+.rybex-frame .btn,.rybex-frame .btn-ghost,.rybex-frame .btn-ink{border-radius:999px;text-transform:none;letter-spacing:0;font-size:14px}
+.rybex-frame .btn{color:#000000}
+.rybex-frame .rf-menu button{text-transform:none;letter-spacing:0;font-size:14px}
+.edu-header .hdr-test{color:var(--white);border-color:var(--white)}
+.edu-header .hdr-test:disabled{opacity:.6}
+
+/* The whole hideout, guide included, ends at the window's bottom edge while the page header is in view. */
+body.in-room #roomHost{height:clamp(420px,calc(100vh - var(--hdr-h,0px) - var(--room-head,0px) - 62px),1100px)}
+
+/* Phone: a smaller header, the picture above the fold and the robot out of the way of the station bar. */
+@media (max-width:768px){
+  .brand{font-size:20px;margin-right:6px;padding-top:10px}
+  body.in-room #roomHost{height:clamp(420px,calc(100vh - var(--hdr-h,0px) - var(--room-head,0px) - 130px),1100px)}
+  .room-hint{left:10px;right:10px;bottom:10px;max-width:none;width:auto;transform:none;padding:10px 64px 10px 14px}
+  .help-bot{width:46px;height:46px;right:10px;bottom:10px}
+  .help-bot svg,.help-bot .ic{width:28px;height:28px}
+  body:has(.stage.is-open) .help-bot{display:none}
+}
+
+.rybex-frame .rf-page .rf-art h2,.rybex-frame h1,.rybex-frame h2{letter-spacing:-.02em!important;word-spacing:normal}
+/* Focus on the current menu item, and the way on from the news page: both must stay readable on green. */
+.edu-header .nav button.on:focus-visible{box-shadow:0 0 0 2px var(--deep),0 0 0 5px var(--white)}
+.rybex-frame #newsNext,.rybex-frame #newsNext:hover{background:var(--white);color:#000000;border-color:var(--white)}
+.ps-av{overflow:hidden}.ps-av img{display:block;width:100%;height:100%;object-fit:cover}
+/* Notes in the Squeal Box after go-live: one card per note. */
+.cm-item{background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.cm-item header{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.cm-item .cm-item-t{margin:0}
+
+/* Fake acorns, Data page: one sample of each kind. */
+.acorn-strip{display:grid;grid-template-columns:minmax(200px,1fr) 2.4fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--line-2);border-radius:14px;padding:16px 18px}
+.acorn-strip h2{margin:0 0 6px;font-size:1.25rem}.acorn-strip p{margin:0}
+.acorn-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.acorn-strip li{margin:0;display:grid;justify-items:center;text-align:center;line-height:1.3}
+.acorn-strip img{width:100%;max-width:150px;height:auto;border-radius:10px;margin-bottom:6px}
+@media (max-width:768px){.acorn-strip{grid-template-columns:1fr}.acorn-strip ul{grid-template-columns:repeat(2,1fr)}}

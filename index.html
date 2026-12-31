@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gangsta Gang</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A2C'/%3E%3Cpath d='M8 14h16c0 7-4 12-8 14-4-2-8-7-8-14z' fill='%23fff'/%3E%3Cpath d='M6 13c0-5 4-7 10-7s10 2 10 7z' fill='%236FB47A'/%3E%3Cpath d='M15 6V3h2v3z' fill='%236FB47A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500;600;700;800;900&display=swap">
+
+
+<style>
+  @keyframes boot-reveal { to { visibility: visible; } }
+  html:not(.app-ready) body { visibility: hidden; animation: boot-reveal 0s 4s forwards; }
+  @media print { html:not(.app-ready) body { visibility: visible; animation: none; } }
+</style>
+<noscript><style>html:not(.app-ready) body { visibility: visible; animation: none; }</style></noscript>
+<script>window.ASSET_V='586236e2'</script><!-- cache-busting version, stamped by tools/asset-version.sh -->
+<link rel="stylesheet" href="rooms/rooms.css?v=586236e2">
+<link rel="stylesheet" href="css/tokens.css?v=586236e2">
+<link rel="stylesheet" href="css/app.css?v=586236e2">
+<link rel="stylesheet" href="css/overrides.css?v=586236e2">
+<link rel="stylesheet" href="css/vision.css?v=586236e2">
+<link rel="stylesheet" href="css/gang.css?v=586236e2">
+</head>
+<body class="edu">
+<a class="skip" id="skip" href="#main">Przejdź do treści</a>
+<header class="edu-header"><div class="edu-header-inner">
+  <a class="brand" href="#/home">Gangsta Gang</a>
+  <div class="nav-wrap" id="navWrap"><button type="button" class="nav-arr nav-arr-l" id="navL" aria-label="Przewiń menu w lewo" tabindex="-1" hidden>&#8249;</button><nav class="nav" id="nav" aria-label="Menu"></nav><button type="button" class="nav-arr nav-arr-r" id="navR" aria-label="Przewiń menu w prawo" tabindex="-1" hidden>&#8250;</button></div>
+  <a class="edu-chip tone-yellow tr-chip" id="trChip" href="#/trainer" hidden></a>
+  <button type="button" class="hdr-reset" id="teamReset"></button>
+  <div class="edu-seg" id="langSeg" role="group"><button type="button" data-l="pl">PL</button><button type="button" data-l="en">EN</button></div>
+  <button type="button" class="hdr-test" id="testBtn">T</button>
+</div></header>
+<nav class="pathbar" id="pathBar"></nav>
+<div class="casebar" id="caseBar" hidden></div>
+<div class="teambar" id="teamBar">
+  <button type="button" class="btn-ghost btn-sm tb-toggle" id="tbToggle" aria-expanded="false" aria-controls="teamBar"></button>
+  <div class="field f-team"><label for="teamSel" id="lblTeam"></label><select id="teamSel" class="input"></select></div>
+  <div class="field f-name"><label for="teamName" id="lblName"></label><input id="teamName" class="input" type="text" maxlength="120"></div>
+  <div class="tb-prog" id="tbProg"></div>
+  <div class="field tb-badges" id="badges" data-earned=""></div>
+  <div class="tb-actions"><button type="button" class="btn-ghost btn-sm" id="teamExport"></button><button type="button" class="btn-ghost btn-sm" id="teamImport"></button><input type="file" id="teamFile" accept="application/json,.json" hidden></div>
+  <p class="hint tb-lock" id="exLock" hidden></p>
+</div>
+<div class="savewarn" id="saveWarn" role="alert" hidden></div>
+<main id="main" tabindex="-1"></main>
+<div id="roomHost" hidden></div>
+<footer class="foot" id="foot"></footer>
+<dialog id="insp" aria-labelledby="inspTitle"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="sr-only" id="live" aria-live="polite"></div>
+
+<script src="vendor/icons.js?v=586236e2"></script>
+<script defer src="js/data.js?v=586236e2"></script>
+<script defer src="js/docs.js?v=586236e2"></script>
+<script defer src="js/constants.js?v=586236e2"></script>
+<script defer src="js/state.js?v=586236e2"></script>
+<script defer src="js/helpers.js?v=586236e2"></script>
+<script defer src="js/tf-core.js?v=586236e2"></script>
+<script defer src="js/vision-tf.js?v=586236e2"></script>
+<script defer src="js/vision-engine.js?v=586236e2"></script>
+<script defer src="js/forecast-tf.js?v=586236e2"></script>
+<script defer src="js/maint-tf.js?v=586236e2"></script>
+<script defer src="js/edu-gateway.js?v=586236e2"></script>
+<script defer src="js/ai-client.js?v=586236e2"></script>
+<script defer src="js/logging.js?v=586236e2"></script>
+<script defer src="js/routing-path.js?v=586236e2"></script>
+<script defer src="js/views-start.js?v=586236e2"></script>
+<script defer src="js/file-preview.js?v=586236e2"></script>
+<script defer src="js/site-personas.js?v=586236e2"></script>
+<script defer src="js/data-predict.js?v=586236e2"></script>
+<script defer src="js/demos.js?v=586236e2"></script>
+<script defer src="js/demos-predict.js?v=586236e2"></script>
+<script defer src="js/lab-core.js?v=586236e2"></script>
+<script defer src="js/lab-vision.js?v=586236e2"></script>
+<script defer src="js/vision-proces.js?v=586236e2"></script>
+<script defer src="js/vision-pages.js?v=586236e2"></script>
+<script defer src="js/prompt-versions.js?v=586236e2"></script>
+<script defer src="js/lab-rag.js?v=586236e2"></script>
+<script defer src="js/lab-complaints.js?v=586236e2"></script>
+<script defer src="js/cm-proces.js?v=586236e2"></script>
+<script defer src="js/lab-forecast.js?v=586236e2"></script>
+<script defer src="js/lab-maint.js?v=586236e2"></script>
+<script defer src="js/lab-predict.js?v=586236e2"></script>
+<script defer src="js/challenges.js?v=586236e2"></script>
+<script defer src="js/golive.js?v=586236e2"></script>
+<script defer src="js/deploy.js?v=586236e2"></script>
+<script defer src="js/cm-deploy.js?v=586236e2"></script>
+<script defer src="js/vision-deploy.js?v=586236e2"></script>
+<script defer src="js/deploy-predict.js?v=586236e2"></script>
+<script defer src="js/tasks.js?v=586236e2"></script>
+<script defer src="js/deliver.js?v=586236e2"></script>
+<script defer src="js/trainer.js?v=586236e2"></script>
+<script defer src="js/demo-seed.js?v=586236e2"></script>
+<script defer src="js/tester.js?v=586236e2"></script>
+<script defer src="js/helpbot.js?v=586236e2"></script>
+<script defer src="js/tasks-predict.js?v=586236e2"></script>
+<script defer src="js/main.js?v=586236e2"></script>
+</body>
+</html>

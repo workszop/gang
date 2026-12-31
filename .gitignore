@@ -1,0 +1,24 @@
+mockups/
+plans/
+superpowers/
+progress.md
+review*.md
+*.plan.md
+*.draft.*
+scratch/
+# no trailing slash: tests/node_modules is a symlink, which a directory-only pattern does not match
+node_modules
+.wrangler/
+.dev.vars
+# local working material
+rybex_improvements.md
+project_description.md
+project_summary.md
+ux-audit/*
+!ux-audit/regression.mjs
+# full-size vision renders and reference images stay local; the app ships assets/vision-generated/web/
+assets/*.png
+
+# virtual-student test reports (local)
+student-test/
+__pycache__/
