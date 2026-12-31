@@ -125,3 +125,8 @@ body.in-room #roomHost{height:clamp(420px,calc(100vh - var(--hdr-h,0px) - var(--
 .acorn-strip li{margin:0;display:grid;justify-items:center;text-align:center;line-height:1.3}
 .acorn-strip img{width:100%;max-width:150px;height:auto;border-radius:10px;margin-bottom:6px}
 @media (max-width:768px){.acorn-strip{grid-template-columns:1fr}.acorn-strip ul{grid-template-columns:repeat(2,1fr)}}
+/* The crew page: a framed portrait beside the name, never under the text. */
+.pc-av{width:112px;height:112px;border-radius:14px;overflow:hidden;flex:none;display:block}
+.pc-av img{display:block;width:100%;height:100%;object-fit:cover}
+.pc-head{display:flex;gap:16px;align-items:center}
+@media (max-width:768px){.pc-av{width:84px;height:84px}}
