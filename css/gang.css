@@ -130,3 +130,4 @@ body.in-room #roomHost{height:clamp(420px,calc(100vh - var(--hdr-h,0px) - var(--
 .pc-av img{display:block;width:100%;height:100%;object-fit:cover}
 .pc-head{display:flex;gap:16px;align-items:center}
 @media (max-width:768px){.pc-av{width:84px;height:84px}}
+.gang-hero .hero-comic{margin-top:10px}

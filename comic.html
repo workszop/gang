@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gangsta Gang – komiks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F4A2C'/%3E%3Cpath d='M8 14h16c0 7-4 12-8 14-4-2-8-7-8-14z' fill='%23fff'/%3E%3Cpath d='M6 13c0-5 5-7 10-7s10 2 10 7z' fill='%2394C795'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@500;700;900&display=swap">
+<style>
+/* ─── Tokens (the same greens as css/tokens.css) ─── */
+:root{--paper:#E4F2E2;--band:#C3DFC0;--surface:#F3FAF1;--deep:#0F4A2C;--mid:#94C795;--act:#157A41;--ink:#000;--on-deep:#fff;--bubble:#fff;--line:#4F7F5A;
+ --font:'Raleway',system-ui,sans-serif;--fs:16px;--fs-say:18px;--fs-h:34px;--fs-sub:20px;--gut:clamp(14px,1.8vw,40px);--gap:16px;--top:56px;--r:14px}
+*{box-sizing:border-box;font-variant-numeric:lining-nums}
+html{scroll-behavior:smooth;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 var(--fs)/1.5 var(--font)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top :focus-visible{outline-color:var(--on-deep)}
+
+/* ─── Header: everything on one line ─── */
+.top{position:sticky;top:0;z-index:5;height:var(--top);background:var(--deep);color:var(--on-deep);padding:0 var(--gut);display:flex;align-items:center;gap:14px}
+.brand{flex:none;font-weight:900;font-size:20px;text-decoration:none;white-space:nowrap}
+.menu{flex:1;min-width:0;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{flex:none;padding:9px clamp(8px,.8vw,16px);border-radius:99px;font-size:clamp(14.5px,1.1vw,17px);font-weight:700;text-decoration:none;white-space:nowrap}
+.menu a:focus-visible{outline-offset:-3px}
+.menu a[aria-current]{background:var(--mid);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:6px 18px;border:2px solid transparent;border-radius:99px;background:var(--act);color:var(--on-deep);font:700 16px/1.2 var(--font);text-decoration:none;white-space:nowrap;cursor:pointer}
+.btn.ghost{background:none;border-color:currentColor;color:var(--ink)}
+.icon{flex:none;width:42px;height:42px;padding:9px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.icon svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.seg{flex:none;display:inline-flex;border:2px solid var(--on-deep);border-radius:99px;overflow:hidden}
+.seg button{min-height:36px;padding:0 12px;border:0;background:none;color:var(--on-deep);font:700 15px/1 var(--font);cursor:pointer}
+.seg button:focus-visible{outline-offset:-4px}
+.seg button[aria-pressed=true]{background:var(--on-deep);color:var(--ink)}
+.seg button[aria-pressed=true]:focus-visible{outline-color:var(--ink)}
+
+/* ─── Chapters and panels ─── */
+.ch{padding:18px var(--gut) 28px;display:flex;flex-direction:column;gap:var(--gap)}
+.ch[hidden]{display:none}
+.hd{display:flex;align-items:center;gap:8px 28px;flex-wrap:wrap}
+h1,h2{margin:0;font:900 var(--fs-h)/1 var(--font);letter-spacing:-.02em}
+.lead{flex:1 1 380px;margin:0;font-size:var(--fs);line-height:1.35}
+.go{display:flex;gap:10px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.pn{display:flex;flex-direction:column;min-width:0;background:var(--mid);border-radius:var(--r);overflow:hidden;margin:0}
+.says{display:flex;flex-direction:column;padding:12px 12px 0;position:relative;z-index:1;margin-bottom:-14px;justify-content:flex-end}
+.say{position:relative;align-self:flex-start;max-width:94%;margin:0;padding:8px 14px;background:var(--bubble);border-radius:16px;font-size:var(--fs-say);font-weight:700;line-height:1.28}
+.say b{font-weight:900}
+.say.r{align-self:flex-end}.say.c{align-self:center}
+.say::after{content:"";position:absolute;top:calc(100% - 2px);left:34px;width:24px;height:20px;background:inherit;clip-path:polygon(0 0,100% 0,18% 100%)}
+.say.r::after{left:auto;right:34px;clip-path:polygon(0 0,100% 0,82% 100%)}
+.say.c::after{left:calc(50% - 12px)}
+.pn img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pn figcaption{background:var(--surface);padding:12px 16px 14px}
+.pn h3{margin:0 0 4px;font:900 var(--fs-sub)/1.2 var(--font)}
+.pn p.cap{margin:0;line-height:1.4}
+.box{background:var(--deep);color:var(--on-deep);border-radius:var(--r);padding:14px 20px 16px}
+.box h3{margin:0 0 8px;font:900 var(--fs-sub)/1.1 var(--font)}
+.box ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:6px 28px}
+.box li{display:grid;grid-template-columns:18px 1fr;gap:10px;line-height:1.35}
+.box li::before{content:"";width:16px;height:16px;margin-top:3px;border:2px solid currentColor;border-radius:4px}
+.box.rules li::before{width:9px;height:9px;margin:7px 0 0 4px;border:0;border-radius:50%;background:var(--mid)}
+
+/* On a computer a whole chapter fits the window: the pictures take the height that the text leaves. */
+@media screen and (min-width:1100px){:root{--fs:clamp(14px,min(1.12vw,2vh),21px);--fs-say:clamp(15px,min(1.2vw,2.2vh),23px);--fs-sub:clamp(17px,min(1.4vw,2.5vh),27px);--fs-h:clamp(28px,min(2.9vw,5vh),54px);--gap:clamp(10px,1.5vh,20px);--img-min:150px}
+ .ch{min-height:calc(100dvh - var(--top));padding:var(--gap) var(--gut)}
+ .hd{flex-wrap:nowrap}.hd h1,.hd h2{white-space:nowrap}.go{flex-wrap:nowrap}.lead{flex-basis:0}
+ .grid{flex:1;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 1fr auto;row-gap:0}.pn{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.grid.first{grid-template-columns:1.45fr 1fr 1fr 1fr}
+ .says{min-height:calc(var(--fs-say)*2.56 + 28px)}
+ .pn img{height:0;min-height:max(100%,var(--img-min));aspect-ratio:auto;object-position:50% 40%}
+ .box ul{grid-template-columns:repeat(4,minmax(0,1fr))}.box.rules ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Short laptop windows: the same page, packed tighter. */
+@media screen and (min-width:1100px) and (max-height:740px){:root{--gap:8px;--img-min:140px}.btn{min-height:36px;padding:4px 16px}.say{max-width:100%;padding:6px 12px;line-height:1.22}.says{padding:8px 8px 0;min-height:0}
+ .pn figcaption{padding:7px 12px 9px}.pn h3{margin-bottom:2px}.pn p.cap{line-height:1.3}.box{padding:8px 14px 10px}.box h3{margin-bottom:4px}.box li{line-height:1.25;gap:8px}.box li::before{margin-top:1px}.box ul{gap:3px 18px}
+ .box:not(.rules){display:grid;grid-template-columns:auto 1fr;gap:20px}.box:not(.rules) h3{margin:0;max-width:5.5em}}
+@media (max-width:768px){.grid{grid-template-columns:minmax(0,1fr)}.brand{font-size:0}.brand::before{content:"GG";font-size:20px}.top{gap:8px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ─── Print: one A4 landscape page per chapter ─── */
+@page{size:A4 landscape;margin:9mm}
+@media print{:root{--fs:12.5px;--fs-say:12.5px;--fs-sub:15px;--fs-h:27px;--gap:10px;--gut:0px}
+ body{background:#fff}.top,.go{display:none}.ch,.ch[hidden]{display:flex;padding:0;break-after:page;break-inside:avoid}.ch:last-child{break-after:auto}
+ .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.grid.first{grid-template-columns:1.45fr 1fr 1fr 1fr}.pn img{height:235px;aspect-ratio:auto}
+ .says{min-height:64px;padding:8px 8px 0}.say{padding:5px 10px}.pn figcaption{flex:1;padding:8px 10px 10px}.box ul{grid-template-columns:1fr 1fr}.box li::before{width:12px;height:12px;margin-top:2px;border-width:1.5px}.box.rules li::before{width:7px;height:7px;margin-top:5px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" id="brand" href="index.html">Gangsta Gang</a><nav class="menu" id="menu"></nav>
+ <button type="button" class="icon" id="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 14h12v7H6z"/></svg></button>
+ <div class="seg" role="group" aria-label="Język / Language"><button type="button" data-l="pl">PL</button><button type="button" data-l="en">EN</button></div></header>
+<main id="main"></main>
+<script>
+// ─── Constants ───
+// Every requirement here repeats a task of the app (js/tasks.js, the lab gates, CM_TASKS, VIS_TASKS, PD_*_TASKS).
+// When a task or a number changes there, change it here as well. Speakers: [name pl, name en].
+const WHO={H:['Stara Orzechowa','Ma Hazel'],B:['Cegła','Brick'],K:['Paragraf','The Book'],U:['Cichy','Hush'],W:['Klucha','Wrench'],D:['Borsuk','Badger'],O:['Sowa','Owl'],M:['Kret','Mole']};
+const UI={title:['Gangsta Gang – komiks','Gangsta Gang – the comic'],print:['Wydrukujcie','Print'],need:['Co musicie zrobić','What you have to do'],start:['Otwórzcie aplikację','Open the app'],next:['Dalej: ','Next: '],menu:['Rozdziały','Chapters']};
+// Panel: [image, [[speaker, pl, en, where the speaker stands: c or r, left without it]...], [heading pl, en], [caption pl, en], alt [pl, en]]
+const CH=[
+{id:'start',t:['Jak to działa','How it works'],
+ lead:['Budujecie dla gangu jeden system AI: od notatki szefowej po raport z testu. Przeczytajcie dwie pierwsze strony, a potem stronę swojej roboty. 18+, bo nikt tu nie uważa na słowa.','You build one AI system for the gang, from the boss’s memo to a tested report. Read the first two pages, then the page about your job. 18+, because nobody here watches their mouth.'],
+ p:[
+ ['../gang/shakedown',[['H','Najpierw nie ten borsuk, teraz nie ten zając. Cegła, czy ty choć raz, kurwa, sprawdzisz?','First the wrong badger, now the wrong hare. Brick, would it kill you to fucking check?']],['O co chodzi','What this is about'],['Gang decyduje na oko i według starych zasad, więc obrywa nie ten, co trzeba. Wasz zespół zbuduje jeden system AI, który ma to naprawić. Na końcu sprawdzicie na liczbach, czy naprawdę pomaga.','The gang decides by gut feeling and by old rules, so the wrong animal gets hurt. Your team builds one AI system to fix that. At the end you check with numbers whether it really helps.'],['Cegła trzyma zająca za nogi i wytrząsa z niego żołędzie, Stara Orzechowa patrzy znudzona, obok stoi borsuk z łapą w gipsie.','Brick shakes acorns out of a hare held by the legs, Ma Hazel looks bored, a badger with a paw in plaster stands by.']],
+ ['i2',[['H','Pięć robót. Bierzecie jedną. I ma być z liczbą, a nie „jakoś to będzie”.','Five jobs. You take one. And I want a number, not “it’ll be fine”.','c']],['1. Start i Opis projektu','1. Start and Brief'],['Wpiszcie nazwę zespołu, wybierzcie jedną z pięciu robót i przeczytajcie notatkę. Zapiszcie kryterium sukcesu: jedno zdanie z liczbą. Na końcu porównacie z nim wynik.','Type your team name, pick one of the five jobs and read the memo. Write a success criterion: one sentence with a number. At the end you compare your result with it.'],['Stara Orzechowa pochyla się nad biurkiem i podaje pięć pustych kart.','Ma Hazel leans over her desk and holds out five blank cards.']],
+ ['i3',[['U','Połowa to śmieci. Druga połowa to dowody. Nie pomylcie.','Half of this is rubbish. The other half is evidence. Don’t mix them up.','c']],['2. Dane','2. Data'],['Na dysku gangu leży wszystko naraz. Otwierajcie foldery i pliki, zaznaczcie tylko foldery potrzebne do waszej roboty i naciśnijcie „Sprawdźcie wybór folderów”. Poprawiajcie, aż wszystkie wskaźniki będą zielone.','The gang’s drive holds everything at once. Open the folders and files, mark only the folders your job needs and press “Check the folder choice”. Adjust it until every indicator is green.'],['Cichy siedzi po pas w stercie papierów przed otwartą szafą i przegląda teczki.','Hush sits waist-deep in papers by an open cabinet, going through folders.']],
+ ['i4',[['K','Najpierw myślicie, potem klikacie. Wiem, że boli. Mnie też.','First you think, then you click. I know it hurts. Me too.','c']],['3. Proces','3. Process'],['Przejdźcie zakładki po kolei: cykl projektu, demonstracje i ryzyka. Zróbcie każde ćwiczenie, odpowiedzcie na pytania pod nim i wpiszcie, co ustaliliście w dyskusji. Kart ryzyk odpowiedzcie co najmniej na 4 z 5.','Go through the tabs in order: the project lifecycle, the demos and the risks. Do each exercise, answer the questions below it and type what your team agreed on. Answer at least 4 of the 5 risk cards.'],['Paragraf stoi przy tablicy ze schematem i pociera czoło.','The Book stands at a chalkboard with a diagram, rubbing their forehead.']]]},
+
+{id:'finish',t:['Lab i raport','Lab and report'],
+ lead:['Druga połowa drogi: budujecie system, puszczacie go do roboty i sprawdzacie na liczbach, ile jest wart.','The second half of the way: you build the system, send it to work and check with numbers what it is worth.'],
+ p:[
+ ['i5',[['W','Jedna wajcha naraz, baranie! Bo skąd mam wiedzieć, od czego pierdolnęło?','One lever at a time, you muppet! How am I meant to know which one fucked it?']],['4. Laboratorium','4. Build lab'],['W kryjówce jest pięć stacji – przechodzicie je po kolei. Zapiszcie co najmniej 3 eksperymenty, za każdym razem zmieniając jedną rzecz. Potem porównajcie wyniki i wybierzcie wersję do wdrożenia.','The hideout has five stations; take them in order. Save at least 3 experiments, changing one thing each time. Then compare the results and pick the version to deploy.'],['Cegła ciągnie dwie dźwignie maszyny naraz, a Klucha odpycha go kluczem.','Brick pulls two levers of a machine at once and Wrench shoves him off with a spanner.']],
+ ['i6',[['K','Narysujcie, co gada z czym. I kto za to beknie.','Draw what talks to what. And who takes the blame.','c']],['5. Architektura','5. Architecture'],['Wybierzcie części systemu, a schemat narysuje się sam. Na dole strony podejmijcie 4 decyzje wdrożeniowe, na przykład gdzie system działa i kto może go zatrzymać.','Pick the parts of your system and the diagram draws itself. At the bottom of the page take the 4 go-live decisions, such as where the system runs and who can stop it.'],['Paragraf klęczy na wielkim planie i układa na nim żołędzie.','The Book kneels on a huge plan, placing acorns on it.']],
+ ['i7',[['B','To co, pytam to pudło i nie biję? Nikogo? Ani trochę?','So I ask the box and I don’t hit anyone? Not even a bit?','c']],['6. Wdrożenie','6. Go-live'],['Wasza wersja idzie do roboty. Poużywajcie jej tak jak gang, a potem przy każdym z 4 problemów z notatki zaznaczcie, czy system pomógł. Szczerze: „nie pomaga” to też dobra odpowiedź.','Your version goes to work. Use it the way the gang would, then mark for each of the 4 problems from the memo whether it helped. Be honest: “does not help” is a good answer too.'],['Ogromny Cegła naciska jednym palcem klawisz starego komputera, zza niego wygląda przestraszony zając.','Huge Brick pokes one key of an old computer while a scared hare peeks from behind.']],
+ ['i8',[['H','Test jest jeden. Kto poprawia po teście, ten oszukuje. A ja nie lubię, jak mnie ktoś oszukuje.','There’s one test. Anyone who tweaks things after it is cheating. And I don’t like being cheated.']],['7. Wyniki i raport','7. Results and report'],['Uruchomcie test końcowy na przypadkach, których system nie widział. Porównajcie wynik z waszym kryterium, wpiszcie wniosek, zapiszcie i wyeksportujcie raport (HTML).','Run the final test on cases the system has never seen. Compare the result with your criterion, write a conclusion, save it and export the report (HTML).'],['Stara Orzechowa czyta kartkę z wynikiem, a Cegła i Klucha czekają spoceni.','Ma Hazel reads the results while Brick and Wrench wait, sweating.']]],
+ need:{h:['Zasady gangu','Gang rules'],l:[
+  ['Ramka „Do zrobienia” na górze strony mówi, co zostało. Zielony przycisk „Dalej” prowadzi do następnego kroku.','The “To do” box at the top of a page says what is left. The green “Next” button takes you to the next step.'],
+  ['Utknęliście? Kliknijcie robota w prawym dolnym rogu. Gotowych odpowiedzi nie poda.','Stuck? Click the robot in the bottom right corner. It won’t give you the answers.'],
+  ['Praca zapisuje się w tej przeglądarce. Przed końcem naciśnijcie „Pobierzcie plik zespołu”.','Your work is saved in this browser. Before you finish press “Download team file”.'],
+  ['Kod zajęć jest potrzebny tylko przy Kodeksie i Skrzynce skarg. Bez niego wybierzcie „Przejdźcie dalej bez kodu”.','You need the class code only for Ask the Code and the Squeal Box. Without one choose “Carry on without a code”.'],
+  ['Nie wpisujcie prawdziwych danych osobowych. Wiewiórki są zmyślone, wy nie.','Do not type in real personal data. The squirrels are made up. You are not.']]}},
+
+{id:'rag',t:['Zapytaj Kodeks','Ask the Code'],
+ lead:['Bot, który odpowiada na pytania o zasady gangu, podaje źródło i przyznaje się, gdy czegoś nie wie.','A bot that answers questions about the gang’s rules, names its source and admits when it does not know.'],
+ p:[
+ ['rag1',[['D','To był zeszłoroczny Kodeks! ZESZŁOROCZNY, ty tłuku!','That was last year’s Code! LAST YEAR’S, you lump!','r']],['Problem','The problem'],['Ktoś odczytał Cegle starą zasadę i oberwał niewinny borsuk. Bot ma odpowiadać według dokumentów, które obowiązują dziś. W kryterium podajcie dwa procenty: dobrych odpowiedzi i odmów przy pytaniach spoza dokumentów.','Somebody read Brick an old rule and an innocent badger got hurt. The bot must answer from the documents in force today. Your criterion needs two percentages: correct answers, and refusals when the documents do not cover the question.'],['Zagipsowany borsuk macha starą kartką przed nosem zawstydzonego Cegły.','A badger in plaster waves an old page in embarrassed Brick’s face.']],
+ ['rag2',[['K','Stare, lipne, puste, spleśniałe. To niby jest archiwum? To jest kurwidołek.','Old, fake, empty, mouldy. You call this an archive? It’s a shithole.','r']],['Dane','The data'],['Przeczytajcie pliki i dodajcie do bazy tylko te, które obowiązują. Patrzcie na wersję i datę w środku dokumentu, a nie tylko na nazwę pliku.','Read the files and add to the base only those in force. Check the version and the date inside the document, not just the file name.'],['Paragraf wyrzuca stare papiery do pieca i trzyma przy sobie mały stos czystych dokumentów.','The Book throws old papers into a stove and hugs a small pile of clean documents.']],
+ ['rag3',[['K','Utniecie za krótko i z zasady zostanie pół. A pół zasady to pół gipsu.','Cut it too short and you get half a rule. Half a rule is half a plaster cast.','c']],['Laboratorium','The lab'],['Aplikacja tnie dokumenty na fragmenty i szuka tych, które pasują do pytania. Zbudujcie bazę i uruchomcie 32 pytania ćwiczeniowe. W kolejnych eksperymentach zmieniajcie po jednej rzeczy: wielkość fragmentu, zakładkę albo liczbę fragmentów.','The app cuts the documents into fragments and looks for those that match a question. Build the base and run the 32 practice questions. In each next experiment change one thing: the fragment size, the overlap or the number of fragments.'],['Paragraf tnie długi zwój papieru na zachodzące na siebie kawałki.','The Book cuts a long scroll into overlapping pieces.']],
+ ['rag4',[['B','Przepraszam… czy tego zająca mogę?','Excuse me… am I allowed to do the hare?','c']],['Wdrożenie i test','Go-live and test'],['Zadajcie botowi w czacie co najmniej 3 różne pytania. Test końcowy to 12 nowych pytań. Na 4 z nich nie ma odpowiedzi w dokumentach i wtedy jedyna dobra odpowiedź to odmowa.','Ask the bot at least 3 different questions in the chat. The final test has 12 new questions. The documents do not answer 4 of them, and there the only right answer is a refusal.'],['Cegła z pałką na ramieniu grzecznie pyta o coś stary komputer, Paragraf patrzy zdziwiony.','Brick, club on his shoulder, politely asks an old computer while The Book watches, surprised.']]],
+ need:{l:[['Kryterium z dwiema liczbami, np. 80% dobrych odpowiedzi i 100% odmów poza dokumentami','A criterion with two numbers, e.g. 80% correct answers and 100% refusals outside the documents'],['Foldery z obowiązującymi zasadami – wszystkie wskaźniki zielone','Folders with the rules in force, every indicator green'],['Baza wiedzy zbudowana z przeczytanych plików','A knowledge base built from files you have read'],['Co najmniej 3 zapisane eksperymenty i wybrana wersja','At least 3 saved experiments and a chosen version'],['Schemat systemu i 4 decyzje wdrożeniowe','The system diagram and 4 go-live decisions'],['Co najmniej 3 pytania w czacie i ocena 4 problemów','At least 3 chat questions and a verdict on the 4 problems'],['Test końcowy (12 pytań), wniosek i raport','The final test (12 questions), a conclusion and the report']]}},
+
+{id:'complaints',t:['Skrzynka skarg','The Squeal Box'],
+ lead:['System, który sortuje kartki z lasu, pisze szkic odpowiedzi i wyciąga na wierzch te groźne.','A system that sorts the notes from the forest, drafts a reply and pulls the dangerous ones to the top.'],
+ p:[
+ ['cm1',[['U','Tyle donosów. Jak ja kocham ten las.','So much snitching. God, I love this forest.','c']],['Problem','The problem'],['Skrzynka pęka w szwach, a kartki o kapusiach giną wśród narzekań na haracz. W kryterium zapiszcie, ile kategorii ma być trafnych i ile groźnych kartek wolno przeoczyć.','The box is bursting, and notes about snitches get lost among moans about the tribute. In your criterion say how many categories must be right and how many dangerous notes may be missed.'],['Skrzynka pęka i zasypuje Cichego lawiną kartek.','The letter box bursts and buries Hush in notes.']],
+ ['cm2',[['U','Kto się skarży, wiem ja. Maszyna nie musi.','I know who’s complaining. The machine doesn’t need to.','c']],['Dane','The data'],['Przeczytajcie kartki i dodajcie do puli co najmniej 5 dobrych przykładów. Ustawcie anonimizację tak, żeby nie została żadna dana osobowa, a kody worków zostały.','Read the notes and add at least 5 good examples to the pool. Set the anonymisation so that no personal data is left but the sack codes stay.'],['Cichy zamalowuje na czarno linijki na kartce.','Hush blacks out lines on a note.']],
+ ['cm3',[['K','Pięć przegródek, jedna kartka, jedna decyzja. Oddawaj!','Five holes, one note, one decision. Give that back!']],['Laboratorium','The lab'],['Model dostaje polecenie i kilka przykładów. Przeczytajcie ściągę Paragrafa, a potem uruchomcie 16 kartek ćwiczeniowych. Zmieniajcie po jednej rzeczy: liczbę przykładów, polecenie albo model.','The model gets an instruction and a few examples. Read The Book’s crib sheet, then run the 16 practice notes. Change one thing at a time: the number of examples, the instruction or the model.'],['Paragraf wkłada kartki do pięciu przegródek, a Cichy porywa jedną z czerwoną pieczęcią.','The Book sorts notes into five pigeonholes while Hush runs off with one that has a red seal.']],
+ ['cm4',[['M','Tylko nikomu ani słowa…','Not a word to anyone…']],['Wdrożenie i test','Go-live and test'],['Naciśnijcie „Posortujcie skrzynkę” i wrzućcie co najmniej 2 własne kartki. Test końcowy to 24 nowe kartki. Zagrożenia sprawdźcie osobno: wysoka trafność nic nie da, jeśli system przeoczy kreta.','Press “Sort the box” and drop in at least 2 notes of your own. The final test has 24 new notes. Check the dangers separately: high accuracy is worth nothing if the system misses the mole.'],['Kret szepcze do jeża policjanta, a Cichy podsłuchuje za żywopłotem.','A mole whispers to a hedgehog cop while Hush listens behind a hedge.']]],
+ need:{l:[['Kryterium z liczbą, np. 9 na 10 kategorii i żadnej przeoczonej groźnej kartki','A criterion with a number, e.g. 9 in 10 categories and no dangerous note missed'],['Foldery z kartkami i zasadami – wszystkie wskaźniki zielone','Folders with the notes and the rules, every indicator green'],['Co najmniej 5 przykładów w puli i zero danych osobowych','At least 5 examples in the pool and no personal data'],['Co najmniej 3 zapisane eksperymenty i wybrana wersja','At least 3 saved experiments and a chosen version'],['Schemat systemu i 4 decyzje wdrożeniowe','The system diagram and 4 go-live decisions'],['Posortowana skrzynka, 2 własne kartki i ocena 4 problemów','A sorted box, 2 notes of your own and a verdict on the 4 problems'],['Test końcowy (24 kartki), wniosek i raport','The final test (24 notes), a conclusion and the report']]}},
+
+{id:'vision',t:['Fałszywe żołędzie','Fake acorns'],
+ lead:['Kamera nad stołem, która odróżnia prawdziwy żołądź od pomalowanego kamyka. Model trenujecie sami, w przeglądarce, bez kodu zajęć.','A camera over the table that tells a real acorn from a painted pebble. You train the model yourselves, in the browser, with no class code.'],
+ p:[
+ ['vis1',[['O','Zamawiałyśmy żołędzie. To, moja droga, jest żwir.','We ordered acorns. This, my dear, is gravel.','r']],['Problem','The problem'],['Ktoś płaci haracz pomalowanymi kamykami, a sowy odsyłają worki. W kryterium podajcie, ile podróbek kamera ma wyłapać i ile fałszywych alarmów na 60 żołędzi zniesiecie.','Somebody pays the tribute in painted pebbles and the owls send the sacks back. In your criterion say how many fakes the camera must catch and how many false alarms per 60 acorns you will put up with.'],['Dwie obrażone sowy wysypują z worka pomalowane kamyki przed Starą Orzechową.','Two offended owls tip painted pebbles out of a sack in front of Ma Hazel.']],
+ ['vis2',[['B','Ał! Kurwa! Ten też lipny!','Ow! Fuck! That one’s fake too!','c']],['Dane','The data'],['Model uczy się na zdjęciach, więc uczy się też waszych błędów. Obejrzyjcie zdjęcia, odłóżcie wadliwe albo źle opisane i naciśnijcie „Sprawdźcie zbiór”.','The model learns from photos, so it learns your mistakes too. Go through the photos, set aside the faulty or wrongly labelled ones and press “Check the set”.'],['Cegła łamie sobie ząb na pomalowanym kamyku.','Brick breaks a tooth on a painted pebble.']],
+ ['vis3',[['W','Za czuła i wywali wszystko. Za tępa i przepuści żwir. Ustaw to, mądralo.','Too touchy and it bins the lot. Too thick and gravel gets through. You set it, genius.','r']],['Laboratorium','The lab'],['Wytrenujcie model i sprawdźcie go na zestawie ćwiczeniowym. Zmieniajcie po jednej rzeczy: liczbę zdjęć, rundy, warstwę albo próg alarmu. Próg decyduje, czego będzie więcej: przepuszczonych kamyków czy fałszywych alarmów.','Train the model and check it on the practice set. Change one thing at a time: the number of photos, the rounds, the layer or the alarm threshold. The threshold decides which you get more of: missed pebbles or false alarms.'],['Klucha ustawia pokrętło starej kamery nad stołem z żołędziem.','Wrench turns a dial on an old camera over a table with one acorn.']],
+ ['vis4',[['B','Pudło mówi: lać. To leję. Kocham tę robotę.','Box says smash. I smash. I love this job.','c']],['Wdrożenie i test','Go-live and test'],['Uruchomcie stół i przepuśćcie pod kamerą co najmniej 30 żołędzi. W teście końcowym obejrzyjcie każde zdjęcie, zwłaszcza pomyłki: co przeszło, a co wyleciało niesłusznie?','Start the table and let at least 30 acorns pass under the camera. In the final test go through every photo, above all the mistakes: what got through, and what was thrown out for nothing?'],['Cegła rozbija młotkiem podróbkę, nad którą zapaliła się czerwona lampka.','Brick smashes the fake that a red lamp lit up over.']]],
+ need:{l:[['Kryterium z liczbami, np. 9 na 10 podróbek i najwyżej 3 fałszywe alarmy na 60 żołędzi','A criterion with numbers, e.g. 9 in 10 fakes and at most 3 false alarms per 60 acorns'],['Foldery ze zdjęciami do nauki – wszystkie wskaźniki zielone','Folders with training photos, every indicator green'],['Zbiór zdjęć sprawdzony, wadliwe odłożone','The photo set checked, the faulty ones set aside'],['Co najmniej 3 zapisane eksperymenty i wybrana wersja','At least 3 saved experiments and a chosen version'],['Schemat systemu i 4 decyzje wdrożeniowe','The system diagram and 4 go-live decisions'],['30 żołędzi pod kamerą i ocena 4 problemów','30 acorns under the camera and a verdict on the 4 problems'],['Test końcowy, obejrzane wszystkie zdjęcia, wniosek i raport','The final test, every photo looked at, a conclusion and the report']]}},
+
+{id:'forecast',t:['Prognoza haraczu','Tribute forecast'],
+ lead:['Model, który przewiduje, ile żołędzi odda rewir w następnych miesiącach. Trenujecie go sami, w przeglądarce, bez kodu zajęć.','A model that predicts how many acorns a turf will pay in the coming months. You train it yourselves, in the browser, with no class code.'],
+ p:[
+ ['fc1',[['K','W zeszłym roku zabrakło worków. W tym zabrakło miejsca. A winny zawsze ja.','Last year we ran out of sacks. This year we ran out of room. And it’s always my fault.','c']],['Problem','The problem'],['Paragraf szykuje worki na oko i co roku się myli. W kryterium zapiszcie, o ile procent prognoza może się mylić średnio na 6 ukrytych miesiącach.','The Book prepares the sacks by gut feeling and is wrong every year. In your criterion say by what percentage the forecast may be off on average over the 6 hidden months.'],['Ośnieżony Paragraf stoi między pustymi workami a chwiejącą się wieżą żołędzi.','The Book, covered in snow, stands between empty sacks and a wobbling tower of acorns.']],
+ ['fc2',[['K','Kto chlał nad moją księgą?!','Who’s been boozing over my ledger?!','c']],['Dane','The data'],['Zanim coś wytrenujecie, sprawdźcie księgi. Szukajcie braków, powtórek i liczb, które nie pasują do reszty, a potem zdecydujcie, co z nimi zrobić. Wyjaśnienie dziwnego miesiąca może leżeć w innym folderze.','Before you train anything, check the ledgers. Look for gaps, repeats and numbers that do not fit the rest, then decide what to do with them. The reason for an odd month may sit in another folder.'],['Paragraf trzyma z obrzydzeniem mokrą, poplamioną księgę.','The Book holds up a soaked, stained ledger in disgust.']],
+ ['fc3',[['K','Zima, wiosna, zima. Las się powtarza. Cegła też.','Winter, spring, winter. The forest repeats itself. So does Brick.','c']],['Laboratorium','The lab'],['Wytrenujcie model i porównajcie go z prostą regułą „tyle co rok temu”. Zmieniajcie po jednej rzeczy: okno historii, wielkość sieci, rundy albo dane z jednego czy wszystkich rewirów.','Train the model and compare it with the simple rule “same as last year”. Change one thing at a time: the history window, the network size, the rounds, or data from one turf or all of them.'],['Paragraf rysuje na tablicy falującą linię i przedłuża ją kreskami.','The Book draws a wavy line on a chalkboard and continues it with dashes.']],
+ ['fc4',[['B','Zgadza się co do worka. To kogo mam lać?','Right down to the sack. So who do I hit?','r']],['Wdrożenie i test','Go-live and test'],['Na panelu Paragrafa wpiszcie poprawkę, na przykład zapowiedzianą podwójną zbiórkę, albo zaznaczcie przygotowanie zapasu. Test końcowy sprawdza 6 miesięcy, których model nie widział.','On The Book’s panel enter a correction, such as an announced double collection, or tick preparing spare sacks. The final test checks 6 months the model has never seen.'],['Cegła ciągnie sanie pełne worków, a Paragraf sprawdza listę i lekko się uśmiecha.','Brick drags a sledge full of sacks while The Book checks a list and almost smiles.']]],
+ need:{l:[['Kryterium z liczbą, np. średni błąd poniżej 10%, a w żadnym miesiącu ponad 20%','A criterion with a number, e.g. an average error below 10% and no month above 20%'],['Foldery z księgami i wyjaśnieniami – wszystkie wskaźniki zielone','Folders with the ledgers and the explanations, every indicator green'],['Decyzja przy każdym problemie znalezionym w księgach','A decision on every problem found in the ledgers'],['Co najmniej 3 zapisane eksperymenty i wybrany model','At least 3 saved experiments and a chosen model'],['Schemat systemu i 4 decyzje wdrożeniowe','The system diagram and 4 go-live decisions'],['Poprawka albo zapas na panelu i krótka ocena 4 problemów','A correction or spare sacks on the panel and a short verdict on the 4 problems'],['Test końcowy (6 miesięcy), wniosek i raport','The final test (6 months), a conclusion and the report']]}},
+
+{id:'maint',t:['Bimbrownia','The still'],
+ lead:['Alarm, który ostrzega, zanim aparatura wybuchnie. Model trenujecie sami, w przeglądarce, bez kodu zajęć.','An alarm that warns you before the still blows up. You train the model yourselves, in the browser, with no class code.'],
+ p:[
+ ['mt1',[['W','Trzeci raz w tym miesiącu. Lubiłam te wąsy.','Third time this month. I liked those whiskers.','r']],['Problem','The problem'],['Aparatura psuje się bez uprzedzenia. W kryterium zapiszcie, ile awarii alarm ma wykryć, jak szybko i ile minut fałszywych alarmów w ciągu nocy zniosą bimbrownicy.','The still breaks down without warning. In your criterion say how many breakdowns the alarm must catch, how quickly, and how many minutes of false alarms a night the distillers can bear.'],['Osmalona Klucha siedzi wśród szczątków aparatury po wybuchu.','Singed Wrench sits among the remains of the exploded still.']],
+ ['mt2',[['W','Cicho! Ona mi coś mówi.','Shut up! She’s telling me something.','r']],['Dane','The data'],['Model uczy się na odczytach czujników. Obejrzyjcie je i sprawdźcie dzienniki: dziwny odczyt może oznaczać awarię, ale też zepsuty czujnik albo zwykły przegląd. Zdecydujcie, co trafi do modelu.','The model learns from sensor readings. Look at them and check the logs: an odd reading may mean a breakdown, but also a broken sensor or a routine inspection. Decide what goes into the model.'],['Klucha przykłada ucho do kotła i rysuje linię na pasku papieru.','Wrench listens to the boiler and draws a line on a strip of paper.']],
+ ['mt3',[['W','Zadzwoni bez powodu, to on mnie zabije. Nie zadzwoni w porę, to zabije mnie kocioł.','If it rings for nothing, he kills me. If it rings too late, the boiler does.']],['Laboratorium','The lab'],['Wytrenujcie model i patrzcie na trzy rzeczy: wykryte awarie, opóźnienie alarmu i minuty fałszywych alarmów. Zmieniajcie po jednej rzeczy, na przykład czujniki, okno albo próg alarmu.','Train the model and watch three things: breakdowns caught, alarm delay and minutes of false alarms. Change one thing at a time, such as the sensors, the window or the alarm threshold.'],['Klucha na drabinie ostrożnie dokręca śrubkę dzwonu nad śpiącym Cegłą.','Wrench on a ladder carefully adjusts a bell above sleeping Brick.']],
+ ['mt4',[['W','Woda do kotła, nie na mnie, kurwa!','The water goes on the boiler, not on me, for fuck’s sake!','r']],['Wdrożenie i test','Go-live and test'],['Odtwórzcie noc na panelu alarmów do samego końca (minuty 300–599). Test końcowy to awarie z następnej nocy (minuty 600–899), których model nie widział.','Replay the night on the alarm panel right to the end (minutes 300–599). The final test uses the breakdowns of the next night (minutes 600–899), which the model has never seen.'],['Dzwoni alarm, Klucha biegnie do kotła, a Cegła w szlafmycy rozlewa wodę z wiadra.','The alarm rings, Wrench runs to the boiler and Brick in a nightcap spills a bucket of water.']]],
+ need:{l:[['Kryterium z liczbami: wykryte awarie, opóźnienie, fałszywe alarmy','A criterion with numbers: breakdowns caught, delay, false alarms'],['Foldery z odczytami i wyjaśnieniami – wszystkie wskaźniki zielone','Folders with the readings and the explanations, every indicator green'],['Decyzja przy każdym problemie znalezionym w dziennikach','A decision on every problem found in the logs'],['Co najmniej 3 zapisane eksperymenty i wybrany model','At least 3 saved experiments and a chosen model'],['Schemat systemu i 4 decyzje wdrożeniowe','The system diagram and 4 go-live decisions'],['Noc odtworzona do końca i krótka ocena 4 problemów','The night replayed to the end and a short verdict on the 4 problems'],['Test końcowy (minuty 600–899), wniosek i raport','The final test (minutes 600–899), a conclusion and the report']]}}];
+
+// ─── State: the language comes from ?lang=, then from the app's own setting ───
+let lang=new URLSearchParams(location.search).get('lang');
+if(!['pl','en'].includes(lang)){try{lang=JSON.parse(localStorage.getItem('squirrelgang')||'{}').lang}catch(e){}if(lang!=='en')lang='pl'}
+
+// ─── Helpers ───
+const $=s=>document.querySelector(s),L=a=>a[lang==='pl'?0:1],chap=()=>Math.max(0,CH.findIndex(c=>'#'+c.id===location.hash));
+const say=s=>`<p class="say${s[3]?' '+s[3]:''}"><b>${L(WHO[s[0]])}:</b> ${lang==='pl'?s[1]:s[2]}</p>`;
+const panel=p=>`<figure class="pn"><div class="says">${p[1].map(say).join('')}</div><img src="assets/comic/${p[0]}.webp" alt="${L(p[4])}"><figcaption><h3>${L(p[2])}</h3><p class="cap">${L(p[3])}</p></figcaption></figure>`;
+const box=c=>c.need?`<section class="box${c.need.h?' rules':''}"><h3>${L(c.need.h||UI.need)}</h3><ul>${c.need.l.map(x=>`<li><span>${L(x)}</span></li>`).join('')}</ul></section>`:'';
+
+// ─── Render ───
+function render(){document.documentElement.lang=lang;document.title=L(UI.title);$('#print').title=L(UI.print);$('#print').setAttribute('aria-label',L(UI.print));$('#menu').setAttribute('aria-label',L(UI.menu));
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lang));
+ $('#menu').innerHTML=CH.map(c=>`<a href="#${c.id}">${L(c.t)}</a>`).join('');
+ $('#main').innerHTML=CH.map((c,i)=>{const h=i?'h2':'h1',n=CH[i+1];return`<article class="ch" data-ch="${c.id}"><div class="hd"><${h}>${L(c.t)}</${h}><p class="lead">${L(c.lead)}</p><div class="go"><a class="btn" href="index.html#/${i>1?'brief':'home'}">${L(UI.start)}</a>${n?`<a class="btn ghost" href="#${n.id}">${L(UI.next)}${L(n.t)}</a>`:''}</div></div><div class="grid${i?'':' first'}">${c.p.map(panel).join('')}</div>${box(c)}</article>`}).join('');show()}
+function show(){const n=chap();document.querySelectorAll('.ch').forEach((e,i)=>e.hidden=i!==n);document.querySelectorAll('#menu a').forEach((a,i)=>{if(i===n){a.setAttribute('aria-current','page');$('#menu').scrollLeft=a.offsetLeft-60}else a.removeAttribute('aria-current')});document.body.dataset.chapter=CH[n].id}
+// Printing needs every picture decoded, also those of hidden chapters.
+const loadAll=()=>Promise.all([...document.images].map(i=>{return i.decode().catch(()=>{})}));
+
+// ─── Listeners ───
+addEventListener('hashchange',()=>{show();scrollTo(0,0)});
+addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowRight','ArrowLeft'].includes(e.key))return;const c=CH[chap()+(e.key==='ArrowRight'?1:-1)];if(c)location.hash=c.id});
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;render()});
+$('#print').onclick=()=>loadAll().then(()=>print());
+
+// ─── Init ───
+render();
+</script>
+</body>
+</html>
