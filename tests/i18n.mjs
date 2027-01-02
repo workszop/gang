@@ -61,6 +61,25 @@ try {
     ok('no page errors (English start)', errs.length === 0, errs.join(' | ')); await ctx.close(); }
   { const c2 = await browser.newContext(), q = await c2.newPage(); await q.goto('http://127.0.0.1:' + I18N_PORT + APP + '&i18n=all#/home'); await q.waitForFunction(() => document.documentElement.classList.contains('app-ready'));
     ok('?i18n=all loads the dictionary for everyone', await q.evaluate(() => !!window.I18N_EN && Object.keys(window.I18N_EN).length > 700)); await c2.close(); }
+  { const c2 = await browser.newContext(), q = await c2.newPage(), errs = []; q.on('pageerror', e => errs.push(e.message));
+    await q.goto('http://127.0.0.1:' + I18N_PORT + APP + '&demo=1#/home'); await q.waitForFunction(() => document.documentElement.classList.contains('app-ready'));
+    const key = await q.evaluate(() => { const t = Object.values(S.teams)[0]; t.notes[3] = 'NASZA NOTATKA'; return DATA.compl.map(r => r.category + r.hazard).join(); });
+    await q.click('#langSeg button[data-l=en]'); await q.waitForFunction(() => S.lang === 'en' && document.querySelector('#nav').textContent.includes('Brief'));
+    const PL = '[ąćęłńóśźżĄĆĘŁŃÓŚŹŻ]', r = await q.evaluate(PL => { const re = new RegExp(PL), bad = o => JSON.stringify(o).match(new RegExp('[^"]*' + PL + '[^"]*', 'g')) || [];
+      const T0 = structuredClone(Object.values(S.teams)); T0[0].notes[3] = ''; T0.forEach(t => { const c = t.lab.compl; for (const k in c) if (k === 'kw' || c[k] === SAFETY_KW) delete c[k]; }); // old keyword lists no page shows
+      return { notes: [...DATA.compl.map(x => cmRaw(x)), ...CM_POOL.filter(x => x.trap !== 'lang').map(x => x.raw), ...CM_NEW().map(x => x[1])].filter(x => re.test(x)),
+        trap: re.test(CM_POOL.find(x => x.trap === 'lang').raw), labels: DATA.compl.map(r => r.category + r.hazard).join(), left: [...DATA.compl.map(cmRaw), ...CM_POOL.map(x => x.raw)].reduce((n, s) => n + cmPiiLeft(cmAnon(s, { name: 1, phone: 1, mail: 1, addr: 1 })), 0),
+        pii: DATA.compl.filter(x => cmPiiLeft(cmRaw(x)) < 2).length, names: CM_POOL.filter(x => x.raw && x.trap !== 'spam' && !/\[PERSON\]/.test(cmAnon(x.raw, { name: 1 }))).length,
+        folders: [...CM_FOLDERS, ...DATA_FOLDERS, ...VIS_FOLDERS, ...PD_FOLDERS_ALL()].map(g => gpath(g.path)).filter(x => re.test(x)),
+        files: [...CM_FOLDERS.flatMap(g => g.f.map(cmFileName)), ...[...DATA_FOLDERS, ...VIS_FOLDERS, ...PD_FOLDERS_ALL()].flatMap(g => g.f.map(x => fname(dfName(x))))].filter(x => re.test(x)),
+        teams: bad(T0), kept: Object.values(S.teams)[0].notes[3], lang: Object.values(S.teams).flatMap(t => t.log.map(l => l.cfg.lang)).filter(Boolean).join() }; }, PL);
+    ok('English: every note is in English, except the foreign-language trap (Polish)', !r.notes.length && r.trap, r.notes.slice(0, 2).join(' | '));
+    ok('English: the notes keep their categories and hazards', r.labels === key);
+    ok('English: the four masking rules catch every name, phone, e-mail and address', r.left === 0 && r.pii === 0 && r.names === 0, JSON.stringify([r.left, r.pii, r.names]));
+    ok('English: folder and file names are in English', !r.folders.length && !r.files.length, [...r.folders, ...r.files].slice(0, 4).join(' | '));
+    ok('English: the sample teams are in English, what the presenter typed stays', !r.teams.length && r.kept === 'NASZA NOTATKA' && !/pl/.test(r.lang), r.teams.slice(0, 3).join(' | ') + ' ' + r.lang);
+    await q.click('#langSeg button[data-l=pl]'); await q.waitForTimeout(300);
+    ok('back to Polish: the sample teams are in Polish again', await q.evaluate(() => Object.values(S.teams).every(t => /prezentacja/.test(t.name))) && !errs.length, errs.join(' | ')); await c2.close(); }
 } finally { await browser.close(); srv.close(); }
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

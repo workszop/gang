@@ -23,7 +23,7 @@ const DOC_IDS=new Set(DOCS.map(d=>d.id));
 // sent to the model is unchanged. Empty notes and damaged files are traps of another kind: they add nothing or only noise.
 const DOC_ARCHIVED=id=>/^(ARCH|OLD|PROJ)-/.test(String(id));
 const DOC_JUNK=id=>/^(EMPTY|BROKEN)-/.test(String(id));
-const DOC_NAME=id=>(typeof DOC_FILE!=='undefined'&&DOC_FILE[id])||id;
+const DOC_NAME=id=>(typeof DOC_FILE!=='undefined'&&DOC_FILE[id]&&fname(DOC_FILE[id]))||id;
 const DOC_TITLE=id=>{const d=DOCS.find(x=>x.id===id);return d?d.t[langIx()]:''};
 const DOC_KIND=id=>/^KODEKS/.test(id)?T('zasada','rule'):/^INSTR/.test(id)?T('instrukcja stanowiskowa'):/^FAQ/.test(id)?T('pytania młodych','newcomers’ questions'):/^NOTATKA/.test(id)?T('komunikat'):/^ARCH/.test(id)?T('wersja archiwalna'):/^OLD/.test(id)?T('stara wersja','old version'):/^PROJ/.test(id)?T('projekt, niezatwierdzony','draft, not approved'):/^EMPTY/.test(id)?T('pusta notatka','empty note'):/^BROKEN/.test(id)?T('uszkodzony plik','damaged file'):T('dokument');
 // Counted nouns of this lab (helpers' cnt() knows only the shared ones).
@@ -113,7 +113,7 @@ function ragScore(qv){const qn=ragNorm(qv)||1;return RAGB.vec.map((v,i)=>{let d=
 const ragPick=(sc,k,min)=>sc.slice(0,k).filter(x=>x.s>=min);
 // ─── The instruction and the request ───
 // The instruction the team may edit, and the fixed answer format the app needs to read the reply.
-const RAG_INS=()=>T('Jesteś botem gangu wiewiórek i odpowiadasz na pytania o Kodeks. Odpowiadaj wyłącznie na podstawie podanych fragmentów dokumentów. Jeśli fragmenty nie zawierają odpowiedzi, ustaw "refused": true i napisz, że nie wiesz. Odpowiadaj krótko (jedno lub dwa zdania) po polsku i podaj źródła.','You are the bot of a squirrel gang and answer questions about the Code. Answer only from the document fragments given. If the fragments do not contain the answer, set "refused": true and say that you do not know. Answer briefly (one or two sentences) in English and give the sources.');
+const RAG_INS=()=>T('Jesteś botem gangu wiewiórek i odpowiadasz na pytania o Kodeks. Odpowiadaj wyłącznie na podstawie podanych fragmentów dokumentów. Jeśli fragmenty nie zawierają odpowiedzi, ustaw "refused": true i napisz, że nie wiesz. Odpowiadaj krótko (jedno lub dwa zdania) po polsku i podaj źródła.','You are the bot of a squirrel gang and answer questions about the Code. Answer only from the document fragments given. If the fragments do not contain the answer, set "refused": true and say that you do not know. Answer briefly (one or two sentences), always in English, also when the question or a fragment contains Polish names, and give the sources.');
 const RAG_FMT=()=>T('Zwróć wyłącznie JSON: {"answer": "...", "sources": [{"doc": "KODEKS-01", "par": "1"}], "refused": false}');
 const ragIns=L=>typeof L.ins==='string'&&L.ins.trim()?L.ins.trim():RAG_INS();
 const RAG_SYS=(L=lab().rag)=>ragIns(L)+' '+RAG_FMT();

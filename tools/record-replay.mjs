@@ -1,4 +1,4 @@
-// Records replay.json: real Polish answers from both models for the default runs, used when the Worker is unreachable.
+// Records replay.json: real answers in one language (RLANG=pl or en, default pl) from both models for the default runs, used when the Worker is unreachable.
 // Rerun whenever prompts, photos or default settings change (replay matches exact request bodies).
 // Usage (from the repo root, costs about $0.04 of team 8's daily budget; repeated requests come free from the Worker cache):
 //   CC='class-code' node tools/record-replay.mjs
@@ -9,6 +9,8 @@
 //   OUT=<path> where to write the recording; default: replay.json in the repo root.
 //              Required when AI is set, and it may not be the repo's replay.json: a recording from another Worker
 //              (the mock) must never replace the real answers the app falls back to.
+//   RLANG=<pl|en>  the language to record. The answers of the other language already in OUT are kept: keys are request hashes, so a
+//              run adds to the file. FRESH=1 starts an empty file (use it when texts changed, then record both languages).
 // Dry run against the mock Worker (no real calls, nothing spent, the repo's replay.json untouched):
 //   CC=test-code AI=http://127.0.0.1:8800/mock OUT=/tmp/replay-mock.json node tools/record-replay.mjs
 import { chromium } from '../tests/node_modules/playwright/index.mjs';
@@ -23,7 +25,7 @@ const PORT = +process.env.PORT || 8800;
 const AI = process.env.AI || '', REPLAY = path.join(ROOT, 'replay.json');
 // rooms=0: the plain lab page, so the controls are there without the 3D room.
 const Q = '?rooms=0' + (AI ? '&ai=' + encodeURIComponent(AI) : '');
-const OUT = path.resolve(process.env.OUT || REPLAY);
+const OUT = path.resolve(process.env.OUT || REPLAY), LANG = process.env.RLANG === 'en' ? 'en' : 'pl';
 // Same file even through symlinks or relative paths (OUT may not exist yet: compare its resolved directory).
 const real = f => { try { return fs.realpathSync(f); } catch { try { return path.join(fs.realpathSync(path.dirname(f)), path.basename(f)); } catch { return path.resolve(f); } } };
 if (AI && !process.env.OUT) { console.error('AI is set: also set OUT to a file outside the repo, e.g. OUT=/tmp/replay-mock.json (replay.json keeps the real answers).'); process.exit(1); }
@@ -37,7 +39,8 @@ try {
   await p.waitForFunction(() => document.documentElement.classList.contains('app-ready'));
   if (AI) { const used = await p.evaluate(() => AI_URL), want = AI.replace(/\/+$/, '');
     if (used !== want) throw Object.assign(new Error(`The app ignored AI=${AI} and would call ${used} (it accepts only a localhost or staging-gateway URL). Nothing was run.`), { code: 'AI_IGNORED' }); }
-  await p.evaluate(() => { S.team = 8; S.lang = 'pl'; save(); render(); });
+  await p.evaluate(() => { S.team = 8; save(); });
+  await p.evaluate(async l => { if (l === 'en') await needEn(); S.lang = l; save(); render(); }, LANG);
   // Every language-model lab shows the AI bar; the knowledge assistant is open already.
   await p.waitForSelector('#aiBar');
   await p.fill('#aiCode', process.env.CC); await p.click('#aiConnect');
@@ -77,6 +80,7 @@ try {
     }
   }
   const json = await p.evaluate(() => aiRecordedJSON());
-  fs.writeFileSync(OUT, json);
-  console.log(JSON.stringify({ entries: Object.keys(JSON.parse(json)).length, bytes: json.length, cost: await p.evaluate(() => AIS.cost), teamSpend: await p.evaluate(() => AIS.teamSpend), toasts, errs }));
+  const old = !process.env.FRESH && fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : {};
+  const all = JSON.stringify({ ...old, ...JSON.parse(json) }); fs.writeFileSync(OUT, all);
+  console.log(JSON.stringify({ lang: LANG, recorded: Object.keys(JSON.parse(json)).length, entries: Object.keys(JSON.parse(all)).length, bytes: all.length, cost: await p.evaluate(() => AIS.cost), teamSpend: await p.evaluate(() => AIS.teamSpend), toasts, errs }));
 } catch (e) { if (e.code !== 'AI_IGNORED') throw e; console.error(e.message); process.exitCode = 1; } finally { await b.close(); srv.kill(); }

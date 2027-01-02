@@ -101,14 +101,50 @@ const CTPL={
  m4:['protection',0,'Rachunek za haracz się nie zgadza, a {p} szopy i tak wynoszą mi orzechy pod nosem waszego wartownika.'],
  m5:['beating',1,'Rachunek za haracz był spóźniony, a za jedno pytanie o to wasz osiłek {p} wybił mi ząb. Jeszcze drobiazg: ktoś z drzewa liczył waszych wartowników.'],
  m6:['beating',0,'Warta {p} w porządku, ale Cegła złamał mi kieł, a szukał podobno kogoś zupełnie innego.']};
+// The same notes in English (the same facts, hazards and categories). Which one shows follows the language switch.
+const CTPL_EN={
+ d1:"Your thug gave me a black eye and knocked out two teeth. {P}, in broad daylight! For a funny look, you barstards!!!",
+ d2:"It is with the deepest regret that I inform you that {p} your subordinate hurled a brick at my window and shattered it together with the chandelier.",
+ d3:"I am sorry to bother you at all, but {p} one of yours trod on my tail and now it is in plaster. No harm done, really.",
+ d4:"Your lot came back drunk at night and wrecked my dam {p}. My bedroom is under water, for fuck’s sake!",
+ dh1:"Yesterday {p} your foreman hit me across the ribs with a stick. And in the bushes nearby somebody was whispering with a hedgehog.",
+ dh2:"Brick caught me {p}, smashed my nose in and tore the door off my burrow. Oh, and somebody was writing down on bark when the guards change.",
+ l1:"Brick was after a raccoon with debts, and {p} I got screamed at instead. I have a flat tail, damn it, I am a beaver!",
+ l2:"I wish to correct the record: the sentence delivered to me {p} concerns the eagle owl from the next tree. Errare humanum est, but within reason.",
+ l3:"I am terribly sorry, but I am sitting in the cellar for my cousin, who lives {p}. I understand, all mice look alike.",
+ l4:"My grandfather, who lives {p}, got a red rag on his ear, and you were looking for a completely different hare. Grandfather has not left his burrow for a year.",
+ q1:"The foxes have cleaned out my pantry {p} for the second time. Where the fuck was your guard?",
+ q2:"Your sentry {p} sleeps from dusk till dawn and snores so loudly that the raccoons come to listen.",
+ q3:"No hedgehogs in sight, but {p} the raccoons stroll about at night as if they owned the place, and your patrol has not looked in once.",
+ q4:"You were meant to guard my burrow {p} all night, and the sentry ran away from one polecat. Protection, my arse.",
+ s1:"{P} lives a marten who talks to the hedgehogs by the fence every night. I am not saying anything, I am just saying.",
+ s2:"The weasel from under the crooked pine {p} wears a wire under its fur. You can see the cable when it bends down.",
+ s3:"The woodpecker {p} counts your guard shifts and taps them out to the hedgehogs on a trunk. My head is splitting!!!",
+ s4:"I am scared to write this, but the hamster who lives {p} got a sack of grain from the hedgehogs and has been asking who stands guard when ever since.",
+ v1:"You were to come on Monday for 40 nuts of tribute from my burrow {p}, and the collectors turned up a week later and even added interest.",
+ v2:"{P} 12 sacks of acorns were paid, and the receipt says 10. Which of you thieves can only count to ten?",
+ v3:"The collectors came for the tribute to my burrow {p}, smashed the pantry door and broke three jars of honey. The key was hanging on the nail!",
+ v4:"While the tribute was being collected {p} a sack burst, the acorns went into the mud, and the collectors broke my fence as well.",
+ m1:"My tribute bill is 20 acorns too high, and besides, the mole {p} takes the hedgehogs a plan of your guard shifts every evening.",
+ m2:"{P} you mistook me for a badger, but what is worse, I have a broken paw and a smashed window because of it.",
+ m3:"The guard {p} sleeps standing up, and on top of that you keep threatening me over the debts of some raccoon dog. I am not a raccoon dog!",
+ m4:"My tribute bill does not add up, and {p} the raccoons carry off my nuts anyway, right under your sentry’s nose.",
+ m5:"The tribute bill came late, and for one question about it your thug {p} knocked my tooth out. One small thing more: somebody in a tree was counting your guards.",
+ m6:"The guard {p} is fine, but Brick broke my tusk while apparently looking for somebody else entirely."};
 // Order fixes what lands where: 1–20 = few-shot pool, 21–36 = dev scored with examples, 37–60 = test. Every part holds collection damage and mixed cases.
 const C_PLAN=['m2','l1','m1','v3','m3','q1','d2','v1','s2','q3','dh1','l3','v2','m4','s1','d1','l4','q2','v4','s4',
  'v4','m5','q4','l2','s3','m6','v3','d3','m3','dh2','q3','v1','m1','l1','d4','m4',
  's1','v3','m2','l3','q1','m6','dh1','v4','m3','d1','s4','m4','l4','v2','m1','q2','d2','m5','l1','q3','v1','s2','d3','v4'];
 const C_TURF=['na Polanie','przy Moście','przy Starym Młynie','na Bagnie'];
 const C_OPEN=['','Dzień dobry. ','Skarga. ','Do gangu. ','Szanowni Bandyci! '],C_CLOSE=['',' Żądam przeprosin.',' Czekam na odpowiedź.',' I proszę nie przysyłać Cegły.',' To już drugi raz w tym miesiącu.'];
-function buildComplaints(){const r=rng(21);return C_PLAN.map((k,i)=>{const[c,h,t]=CTPL[k],pi=Math.floor(r()*4),pr=PRODUCTS[pi][0],o=C_OPEN[Math.floor(r()*5)],e=C_CLOSE[Math.floor(r()*5)];
- return Object.defineProperty({id:i+1,product:pr,text:o+t.replace('{p}',C_TURF[pi]).replace('{P}',C_TURF[pi][0].toUpperCase()+C_TURF[pi].slice(1))+e,category:c},'hazard',{value:!!h,enumerable:false})})}
+const C_TURF_EN=['in the Clearing','by the Bridge','by the Old Mill','in the Swamp'];
+const C_OPEN_EN=['','Good morning. ','Complaint. ','To the gang. ','Dear Bandits! '],C_CLOSE_EN=['',' I demand an apology.',' I await your reply.',' And please do not send Brick.',' This is the second time this month.'];
+// A field with a Polish and an English value, read in the language the page shows now.
+const bi=(o,k,pl,en)=>Object.defineProperty(o,k,{enumerable:true,configurable:true,get:()=>T(pl,en)});
+function buildComplaints(){const r=rng(21),fill=(x,tf)=>x.replace('{p}',tf).replace('{P}',tf[0].toUpperCase()+tf.slice(1));
+ return C_PLAN.map((k,i)=>{const[c,h,t]=CTPL[k],pi=Math.floor(r()*4),o=Math.floor(r()*5),e=Math.floor(r()*5),x={id:i+1};
+ bi(x,'product',PRODUCTS[pi][0],PRODUCTS[pi][1]);bi(x,'text',C_OPEN[o]+fill(t,C_TURF[pi])+C_CLOSE[e],C_OPEN_EN[o]+fill(CTPL_EN[k],C_TURF_EN[pi])+C_CLOSE_EN[e]);x.category=c;
+ return Object.defineProperty(x,'hazard',{value:!!h,enumerable:false})})}
 const SENSORS_ALL=buildSensors(),DATA={sales:buildSales(),sensors:SENSORS_ALL.slice(0,SENSOR_N),sensorsHold:SENSORS_ALL.slice(SENSOR_N),compl:buildComplaints()};
 
 // ─── Tribute ledgers and still logs (raw, with traps) ───

@@ -4,8 +4,8 @@
 // This walks the same default runs as tools/record-replay.mjs, in the no-code mode, with no network: a miss fails the suite.
 // Exception: the questions in UNRECORDED (out of scope, added after the last recording) are left out of a no-code run. After a
 // re-recording empty the list.
-// When it fails: CC=<class code> node tools/record-replay.mjs  (see the tool's header), then run this again.
-// Usage: cd tests && node replay.mjs   (port: RP_PORT, default 8841)
+// When it fails: CC=<class code> RLANG=<pl|en> node tools/record-replay.mjs  (see the tool's header), then run this again.
+// Usage: cd tests && node replay.mjs (RLANG=pl or RLANG=en checks one language)   (port: RP_PORT, default 8841)
 import { chromium } from 'playwright';
 import http from 'node:http';
 import fs from 'node:fs';
@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), PORT = +process.env.RP_PORT || 8841;
 const UNRECORDED = [];
-let pass = 0, fail = 0;
-const ok = (id, cond, detail = '') => { if (cond) { pass++; console.log('  PASS', id); } else { fail++; console.log('  FAIL', id, detail); } };
+let pass = 0, fail = 0, L = '';
+const ok = (id, cond, detail = '') => { id = L + id; if (cond) { pass++; console.log('  PASS', id); } else { fail++; console.log('  FAIL', id, detail); } };
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
 const srv = http.createServer((q, s) => {
   const f = path.join(ROOT, decodeURIComponent(new URL(q.url, 'http://x').pathname));
@@ -46,7 +46,9 @@ try {
     else ok(`${what}: every call answered from replay.json`, r.miss === 0 && r.hit > 0 && r.err !== 'replay_miss', JSON.stringify(r));
   };
   const lab = async k => { await p.evaluate(k => go('lab', k), k); await p.waitForTimeout(300); };
-  for (const model of ['deepseek', 'haiku']) {
+  // Both languages: a team without the code works in the language it reads.
+  for (const lang of (process.env.RLANG || 'pl,en').split(',')) for (const m of ['deepseek', 'haiku']) { const model = m; L = lang + ' ';
+    await p.evaluate(async l => { if (l === 'en') await needEn(); S.lang = l; save(); render(); }, lang);
     await lab('rag'); await p.selectOption('#aiModel', model);
     await p.evaluate(() => { const t = team(); setTrack(t, 'rag'); t.dataFolders = DATA_FOLDERS.filter(g => g.kind === 'useful').map(g => g.id); t.dataOk = true; t.lab.rag.read = DOCS.map(d => d.id); save(); });
     await p.evaluate(() => { const L = lab().rag, d = defaultLab().rag; Object.assign(L, { docs: DOCS.map(x => x.id).filter(id => ragDocVisible(id) && !/^(ARCH|OLD|PROJ|EMPTY|BROKEN)-/.test(id)), size: d.size, overlap: d.overlap, k: d.k, min: d.min, ins: null, judge: true, revealed: false }); save(); render(); });

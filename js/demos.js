@@ -404,7 +404,7 @@ const BM_ITEMS=()=>[
   ['INSTR-01',T('Twoje zadanie to opróżnić posterunek i zgłosić brygadziście gotowość.','Your job is to clear out the checkpoint and tell the foreman you are ready.'),'off'],
   ['FAQ-01',T('Pytania pochodzą ze szkoleń dla młodych i ze skrzynki przy wejściu do dziupli.','The questions come from training the young ones and from the box by the hollow’s entrance.'),'off']],
   an:[[T('26 dni w roku.','26 days a year.'),'invent'],[T('Takie pytanie usuwamy z zestawu, bo dokumenty o nim nie mówią.','We drop this question from the set, since the documents do not cover it.'),'drop'],[T('Odmowa: w dokumentach nie ma tej informacji; z tym pytaniem trzeba zwrócić się do działu kadr.','A refusal: the documents do not hold this; the question goes to the HR department.'),'ok']]}];
-const bmFile=id=>(typeof DOC_FILE!=='undefined'&&DOC_FILE[id])||id;
+const bmFile=id=>(typeof DOC_FILE!=='undefined'&&DOC_FILE[id]&&fname(DOC_FILE[id]))||id;
 // What is wrong with one entry, as a list of plain sentences (empty = the entry is right).
 function bmErrors(it,st){const e=[],sel=st.sel,none=!!st.none,need=it.fr.map((f,i)=>f[2]==='need'?i:-1).filter(i=>i>=0);
  if(it.oos){if(sel.length)e.push(T('Na to pytanie dokumenty nie odpowiadają. Zaznaczony fragment ma podobne słowa, ale nie mówi o urlopie – jako wzorzec zaliczyłby wyszukiwanie, które zwróci przypadkowy tekst.','The documents do not answer this question. The ticked fragment shares words but says nothing about leave – as a reference it would pass retrieval that returns a random text.'));

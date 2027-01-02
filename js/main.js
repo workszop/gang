@@ -13,7 +13,7 @@ MOBILE_MQ.addEventListener('change',()=>{if(!isTyping()&&!inspEl.open)softRender
 $('#teamName').oninput=e=>{team().name=e.target.value;const on=$('#onboardName');if(on)on.value=e.target.value;save();renderTeamOptions();renderProg();const h=$('#main .app-title');if(S.view==='data'&&h)h.textContent=`${T('Folder zespołu')} – ${team().name||T('Zespół')+' '+S.team}`};
 $('#teamExport').onclick=exportTeam;$('#teamReset').onclick=resetTeamDialog;$('#testBtn').onclick=testerDialog;$('#teamImport').onclick=()=>$('#teamFile').click();
 $('#teamFile').onchange=e=>{const f=e.target.files[0];if(f)importTeam(f);e.target.value=''};
-$$('#langSeg button').forEach(b=>b.onclick=()=>guardRun(()=>{const l=b.dataset.l;(l==='en'?needEn():Promise.resolve()).then(()=>{S.lang=l;clearTimeout(liveTimer);liveBuf=[];liveEl.textContent='';if(S.example)exTeam=buildExample();save();render();const a=$(`#langSeg button[data-l=${S.lang}]`);if(a)a.focus()})}));
+$$('#langSeg button').forEach(b=>b.onclick=()=>guardRun(()=>{const l=b.dataset.l;(l==='en'?needEn():Promise.resolve()).then(()=>{S.lang=l;clearTimeout(liveTimer);liveBuf=[];liveEl.textContent='';demoRelang();if(S.example)exTeam=buildExample();save();render();const a=$(`#langSeg button[data-l=${S.lang}]`);if(a)a.focus()})}));
 toastEl.addEventListener('mouseenter',()=>{clearTimeout(toastTimer);toastEl.dataset.paused='true'});toastEl.addEventListener('focusin',()=>{clearTimeout(toastTimer);toastEl.dataset.paused='true'});
 toastEl.addEventListener('mouseleave',()=>{if(!toastEl.contains(document.activeElement)){toastEl.dataset.paused='false';armToast()}});toastEl.addEventListener('focusout',e=>{if(!toastEl.contains(e.relatedTarget)&&!toastEl.matches(':hover')){toastEl.dataset.paused='false';armToast()}});
 inspEl.addEventListener('click',e=>{if(e.target===inspEl)inspEl.close()});
@@ -29,6 +29,6 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)ret
 
 // ─── Init ───
 ((S.lang==='en'||new URLSearchParams(location.search).has('i18n'))?needEn():Promise.resolve()).then(function init(){S.trainer=new URLSearchParams(location.search).get('trainer')==='1';document.body.dataset.trainer=String(S.trainer);const r=parseHash();if(r){S.view=r.v;routeSub(r);siteVisit()}else{try{history.replaceState(null,'',hashFor(S.view))}catch(e){location.hash=hashFor(S.view)}}
- demoSeed();normHash();render();helpInit();
+ demoSeed();demoRelang();normHash();render();helpInit();
  const BRAND_FONTS=['500 1em Raleway','700 1em Raleway','900 1em Raleway'];
  Promise.race([Promise.all(BRAND_FONTS.map(f=>document.fonts.load(f).catch(()=>null))),new Promise(res=>setTimeout(res,FONT_WAIT_MS))]).then(()=>document.documentElement.classList.add('app-ready'))});
